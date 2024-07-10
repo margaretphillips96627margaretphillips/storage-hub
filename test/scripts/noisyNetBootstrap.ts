@@ -21,7 +21,7 @@ const CONFIG = {
 };
 
 async function bootStrapNetwork() {
-  await runBspNet(true);
+  await runBspNet(true, false);
 
   // For more info on the kind of toxics you can register,
   // see: https://github.com/Shopify/toxiproxy?tab=readme-ov-file#toxics
