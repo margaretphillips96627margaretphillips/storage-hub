@@ -13,6 +13,8 @@
 //!
 //! The `generateBenchmarkProofs.ts` script should run, and it should automatically regenerate this file.
 
+use sp_core::crypto::Ss58Codec;
+use sp_runtime::AccountId32;
 use sp_std::{vec, vec::Vec};
 
 #[rustfmt::skip]
@@ -28,6 +30,11 @@ pub fn get_provider_id() -> Vec<u8> {
 #[rustfmt::skip]
 pub fn get_root() -> Vec<u8> {
     hex::decode("912896cfb8a6b305bd4865e5412b31b102b79b5f9652df471a9c93477e54d916").expect("Root should be a decodable hex string")
+}
+
+#[rustfmt::skip]
+pub fn get_user_account() -> AccountId32 {
+	<AccountId32 as Ss58Codec>::from_ss58check("5CombC1j5ZmdNMEpWYpeEWcKPPYcKsC1WgMPgzGLU72SLa4o").expect("User account should be a decodable string")
 }
 
 #[rustfmt::skip]
