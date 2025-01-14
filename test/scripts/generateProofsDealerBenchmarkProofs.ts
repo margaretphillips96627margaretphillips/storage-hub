@@ -25,7 +25,9 @@ const bspNetConfig: NetLaunchConfig = {
 };
 
 async function generateBenchmarkProofs() {
-  console.log(`${GREEN_TEXT}🏗️ Build proofs for benchmarking test cases${RESET_TEXT}`);
+  console.log(
+    `${GREEN_TEXT}🏗️ Build proofs for benchmarking Proofs Dealer pallet test cases${RESET_TEXT}`
+  );
   console.log("");
   console.log(`${GREEN_TEXT}▶ 🥾 BSPNet Bootstrap${RESET_TEXT}`);
   await NetworkLauncher.create("bspnet", bspNetConfig);
@@ -377,7 +379,7 @@ async function tearDownNetwork() {
   }
 
   console.log(`${GREEN_TEXT}▶ 💣 Tearing down network${RESET_TEXT}`);
-  exec("pnpm docker:stop:generateBenchmarkProofs");
+  exec("pnpm docker:stop:generateProofsDealerBenchmarkProofs");
 
   console.log(`${GREEN_TEXT}◀ ✅ Network torn down${RESET_TEXT}`);
   console.log("");
@@ -413,9 +415,9 @@ const removeMutationChallengesToAdd = (existingChallenges: number): number => {
 };
 
 generateBenchmarkProofs().catch((e) => {
-  console.error("Error running generate benchmark proofs script:", e);
+  console.error("Error running generate Proofs Dealer's benchmark proofs script:", e);
   console.error(
-    "You might need to run `pnpm docker:stop:generateBenchmarkProofs` to stop the network"
+    "You might need to run `pnpm docker:stop:generateProofsDealerBenchmarkProofs` to stop the network"
   );
 
   process.exitCode = 1;
