@@ -1437,13 +1437,13 @@ pub fn fetch_file_key_for_inclusion_proof() -> Vec<u8> {
 
 #[rustfmt::skip]
 pub fn fetch_file_key_metadata_for_inclusion_proof() -> FileMetadata<{shp_constants::H_LENGTH}, {shp_constants::FILE_CHUNK_SIZE}, {shp_constants::FILE_SIZE_TO_CHALLENGES}> {
-	FileMetadata {
-		owner: hex::decode("20d81e86ed5b986d1d6ddbe416627f96f740252c4a80ab8ed91db58f7ecf9657").expect("Owner in file metadata for inclusion proof should be a decodable hex string"),
-		bucket_id: hex::decode("2d797470273db71097c03555d7251c1a86f23738b0c4dc4376dfd7fcee88a46c").expect("Bucket ID in file metadata for inclusion proof should be a decodable hex string"),
-		location: hex::decode("746573742f32392e6a7067").expect("Location in file metadata for inclusion proof should be a decodable hex string"),
-		file_size: 57143,
-		fingerprint: hex::decode("87382b302b1f1f510b6168754d609096979c53158935c60051128d18a1484458").expect("Fingerprint in file metadata for inclusion proof should be a decodable hex string").as_slice().into()
-	}
+	FileMetadata::new(
+		hex::decode("20d81e86ed5b986d1d6ddbe416627f96f740252c4a80ab8ed91db58f7ecf9657").expect("Owner in file metadata for inclusion proof should be a decodable hex string"),
+		hex::decode("2d797470273db71097c03555d7251c1a86f23738b0c4dc4376dfd7fcee88a46c").expect("Bucket ID in file metadata for inclusion proof should be a decodable hex string"),
+		hex::decode("746573742f32392e6a7067").expect("Location in file metadata for inclusion proof should be a decodable hex string"),
+		57143,
+		hex::decode("87382b302b1f1f510b6168754d609096979c53158935c60051128d18a1484458").expect("Fingerprint in file metadata for inclusion proof should be a decodable hex string").as_slice().into()
+	).unwrap()
 }
 
 #[rustfmt::skip]
